@@ -1,0 +1,9 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>Kết nối TikTok</title></head>
+<body style="font-family:sans-serif;max-width:760px;margin:auto;padding:20px;line-height:1.6">
+<h1>Kết nối TikTok</h1><div id="out">Đang đọc kết quả…</div>
+<script>
+const p=new URLSearchParams(location.search),o=document.getElementById('out');
+if(p.get('code')){o.innerHTML='<p>Đăng nhập thành công. Sao chép mã dưới đây, dán vào script trên máy chủ (dùng 1 lần, hết hạn sau vài phút). Không gửi mã cho người khác.</p><div id="c" style="background:#eee;padding:12px;word-break:break-all;font-family:monospace"></div>';document.getElementById('c').textContent=p.get('code');}
+else if(p.get('error')){o.textContent='Lỗi: '+p.get('error')+' '+(p.get('error_description')||'');}
+else{o.textContent='Không có mã đăng nhập trong đường dẫn.';}
+</script></body></html>
